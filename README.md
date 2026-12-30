@@ -1,17 +1,18 @@
 # aws-guardduty-triage-board
 
+> **Prototype, no longer maintained. Uses synthetic data and a custom input format. It does not read native AWS GuardDuty exports and must not be used for security decisions.**
+
 [![CI](https://github.com/mizcausevic-dev/aws-guardduty-triage-board/actions/workflows/ci.yml/badge.svg)](https://github.com/mizcausevic-dev/aws-guardduty-triage-board/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
 [![Deploy](https://github.com/mizcausevic-dev/aws-guardduty-triage-board/actions/workflows/pages.yml/badge.svg)](https://github.com/mizcausevic-dev/aws-guardduty-triage-board/actions/workflows/pages.yml)
 
-Operator control plane for AWS GuardDuty detectors, threat findings, credential abuse, runtime compromise, exfiltration signals, and response sequencing.
+Prototype dashboard and CLI that model GuardDuty-style detectors, findings and response sequencing with synthetic data.
 
 ## Why this exists
 
-- GuardDuty exports become dangerous when they stay trapped in raw JSON instead of one operator-readable surface.
 - Detector coverage, credential abuse, runtime compromise, and exfiltration posture need to stay visible together before incidents, audits, or release windows drift.
-- Recruiters looking for `AWS / GuardDuty / incident response / cloud security` proof should see a real threat-operations dashboard, not a keyword page.
-- This repo turns GuardDuty data into a control plane for detector gaps, high-severity findings, stale triage, and response packet sequencing.
+- Recruiters looking for `AWS / GuardDuty / incident response / cloud security` proof can see a prototype threat-operations dashboard built on synthetic data.
+- This repo turns synthetic, GuardDuty-style records into a sample view of detector gaps, high-severity findings, stale triage, and response packet sequencing.
 
 ## Why this matters (KG Embedded tie-back)
 
@@ -21,33 +22,33 @@ This repo demonstrates the AWS managed-threat-detection control-plane primitive 
 
 - `detector-lane` visibility for active and disabled detectors, data-source coverage, and response ownership in one dashboard
 - `finding-risks` detection for credential exfiltration, crypto-mining/runtime compromise, anomalous API behavior, and S3 exfiltration posture
-- response packets for detector restoration, credential containment, workload isolation, and finance-bucket containment
-- offline-safe analysis of captured AWS GuardDuty exports
+- hardcoded sample response packets (scores and deadlines included) for detector restoration, credential containment, workload isolation, and finance-bucket containment
+- offline analysis of synthetic records in this repo's own JSON format
 - recruiter-facing AWS threat-detection / incident-response proof that complements the Microsoft, GCP, and broader cloud-admin lanes
 
 ## Product depth
 
-AWS GuardDuty Triage Board is a leadership-readable threat-operations surface for AWS estates. It helps platform, SOC, compliance, and cloud-finance leaders understand which detectors are healthy, which findings are material, which owners need to act, and what response packet should move before risk becomes board-visible.
+AWS GuardDuty Triage Board is a prototype of a leadership-readable threat-operations surface. With synthetic data, it illustrates how platform, SOC, compliance, and cloud-finance teams could see which detectors are healthy, which findings are material, which owners need to act, and what response packet should move before risk becomes board-visible.
 
-- **Buyer value:** reduces alert sprawl by turning GuardDuty exports into a clear containment queue for credential abuse, runtime compromise, exfiltration risk, and detector coverage gaps.
-- **Technical proof:** normalizes synthetic GuardDuty detector and finding exports into detector lanes, finding-risk rows, response posture cards, verification packets, CLI output, and prerendered routes.
+- **Buyer value:** illustrates a single containment queue for credential abuse, runtime compromise, exfiltration risk, and detector coverage gaps.
+- **Technical proof:** turns synthetic detector and finding records into detector lanes, finding-risk rows, response posture cards, verification packets, CLI output, and prerendered routes.
 - **GTM story:** positions AWS threat detection as an operator-grade control plane that complements IAM Access Analyzer, GCP IAM drift, Microsoft Entra governance, and broader cloud-security readiness.
 
 ## What these repos have in common
 
-Every Kinetic Gain operator surface follows the same pattern: convert fragmented admin exports into leadership-readable decisions without exposing live cloud credentials or tenant data.
+These operator surfaces share one presentation pattern: show risk, owner, evidence and next action together, using sample data.
 
 - **Risk signal:** disabled detectors, stale findings, credential abuse, runtime compromise, and exfiltration posture are modeled explicitly.
 - **Owner context:** every lane ties the finding to a cloud, SOC, platform, or response owner.
-- **Evidence packet:** summary APIs, sample JSON, screenshots, docs, and CLI output make the proof reusable for audits, demos, and diligence.
+- **Evidence packet:** sample JSON, screenshots, docs, and CLI output are available for demos.
 - **Next action:** each route names the corrective move so the page is operational, not just descriptive.
 
 ## Operating workflow
 
-1. Load normalized GuardDuty detector and finding exports or use the included synthetic fixture.
+1. Load an included synthetic fixture, or a file written in the custom input format below.
 2. Score detector coverage, high-severity findings, stale finding pressure, malware/runtime signals, and exfiltration posture.
-3. Route the highest-risk findings into response packets with owner, blocker, readiness score, and next checkpoint.
-4. Publish the static proof surface for review by platform, SOC, compliance, and buyer-facing teams.
+3. Show the hardcoded sample response packets with owner, blocker, readiness score, and next checkpoint.
+4. Prerender the static sample pages.
 
 ## Routes
 
@@ -58,15 +59,6 @@ Every Kinetic Gain operator surface follows the same pattern: convert fragmented
 - `/verification`
 - `/docs`
 
-## API
-
-- `/api/dashboard/summary`
-- `/api/detector-lane`
-- `/api/finding-risks`
-- `/api/response-posture`
-- `/api/verification`
-- `/api/sample`
-
 ## Screenshots
 
 ![Overview](./screenshots/01-overview-proof.png)
@@ -76,16 +68,19 @@ Every Kinetic Gain operator surface follows the same pattern: convert fragmented
 
 ## CLI
 
+The CLI is not published to npm. Run it from a local clone:
+
 ```powershell
-npx aws-guardduty-triage fixtures/guardduty.json `
-    --format json|markdown|summary `
-    --now 2026-05-30T00:00:00Z `
-    --stale-finding-after-hours 48 `
-    --fail-on-high `
-    --out report.md
+git clone https://github.com/mizcausevic-dev/aws-guardduty-triage-board.git
+cd aws-guardduty-triage-board
+npm ci
+npm run build
+node dist/cli.js fixtures/guardduty.json --format summary --now 2026-05-30T00:00:00Z
 ```
 
-Input shape:
+Options: `--format json|markdown|summary`, `--now <iso>`, `--stale-finding-after-hours <n>`, `--fail-on-high`, `--out <file>`.
+
+Custom input shape (not the AWS export format; `severity` is a string and `status` is required):
 
 ```json
 {

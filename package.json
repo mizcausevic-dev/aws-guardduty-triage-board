@@ -1,7 +1,7 @@
 {
   "name": "aws-guardduty-triage-board",
   "version": "0.1.0",
-  "description": "Operator surface for AWS GuardDuty detector and finding triage. Reads detector and finding JSON exports and surfaces coverage gaps, credential abuse, runtime compromise, exfiltration signals, stale findings, and response sequencing. Library + CLI.",
+  "description": "Prototype, no longer maintained. Models GuardDuty-style triage with synthetic data and a custom input format. Does not read native AWS GuardDuty exports.",
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "author": "mizcausevic-dev",
