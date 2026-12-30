@@ -82,11 +82,11 @@ export function responsePosture() {
 
 export function verification() {
   return [
-    "The dashboard is backed by a real offline triage analyzer and CLI, not static copy alone.",
+    "An offline analyzer and CLI process synthetic records in a custom JSON format; they do not read native AWS GuardDuty exports.",
     "Detector records and GuardDuty findings are synthetic sample data only; no live AWS credentials, account secrets, or production telemetry are published.",
-    "The control plane keeps detector coverage, credential abuse, runtime compromise, and exfiltration posture visible for AWS security stakeholders.",
-    "This surface demonstrates AWS GuardDuty triage operations, not a generic cloud keyword page.",
-    "It complements Azure, Entra, Intune, AWS IAM, and GCP proof with a concrete managed-threat-detection lane."
+    "Detector lanes and response packets, including scores and deadlines, are hardcoded sample data.",
+    "This is an unmaintained prototype and must not be used for security decisions.",
+    "It complements Azure, Entra, Intune, AWS IAM, and GCP proof with a prototype managed-threat-detection lane."
   ];
 }
 

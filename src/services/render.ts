@@ -187,10 +187,10 @@ function layout(title: string, active: string, body: string) {
           <div class="chiprow">
             <span class="meta-chip">Wave 12 · Multi-Cloud Security &amp; Cost Operations</span>
             <span class="meta-chip">AWS / GuardDuty / threat triage proof</span>
-            <span class="meta-chip">Synthetic detector + finding exports</span>
+            <span class="meta-chip">Synthetic detector + finding records</span>
           </div>
-          <h1>AWS GuardDuty detectors, threat findings, and response posture that stay operator-readable.</h1>
-          <p>This control plane turns raw GuardDuty exports into one buyer-readable threat-operations surface: detector coverage, credential abuse, runtime compromise, exfiltration signals, stale findings, and the response packets needed before incidents, audits, or release windows drift.</p>
+          <h1>Prototype: GuardDuty-style detectors, findings, and response posture on synthetic data.</h1>
+          <p>Prototype, no longer maintained. Uses synthetic data and a custom input format. It does not read native AWS GuardDuty exports and must not be used for security decisions.</p>
           <div class="navrow">
             ${nav.map((link) => `<a class="navchip${active === link.href ? " active" : ""}" href="${link.href}">${link.label}</a>`).join("")}
           </div>
@@ -198,15 +198,15 @@ function layout(title: string, active: string, body: string) {
         <aside class="side">
           <div class="bluf">
             <div class="lbl">Commercial Front Door</div>
-            <p><strong>Enterprise AWS GuardDuty and threat-triage operations for platform, SOC, and compliance teams.</strong><br />Audit-safe visibility into detector health, compromise signals, and response posture without exposing cloud credentials.</p>
+            <p><strong>Prototype threat-triage dashboard.</strong><br />Shows sample detector health, compromise signals, and response posture. It is not connected to any AWS account.</p>
           </div>
           <div class="corr">
             <div class="lbl">Proof Layer</div>
-            <p><strong>Offline analyzer + CLI + dashboard surface.</strong><br />This repo includes a reusable analyzer that reads GuardDuty exports and turns them into detector, finding, and remediation packets.</p>
+            <p><strong>Offline analyzer + CLI + dashboard surface.</strong><br />The analyzer reads this repo's own JSON format, not native GuardDuty exports. Response packets are hardcoded samples.</p>
           </div>
           <div class="corr">
             <div class="lbl">Why it matters</div>
-            <p>Recruiters looking for <strong>AWS / GCP / Azure</strong> should see real cloud-ops work: credential abuse, exfiltration triage, runtime compromise, and operator-grade response posture.</p>
+            <p>Recruiters looking for <strong>AWS / GCP / Azure</strong> can see a prototype covering credential abuse, exfiltration triage, runtime compromise, and response posture.</p>
           </div>
         </aside>
       </div>
@@ -243,7 +243,7 @@ export function renderOverview() {
         <div class="kpis">
           <div class="kpi cyan"><div class="v">${metrics.detectors}</div><div class="lbl">detectors</div><div class="h">Synthetic GuardDuty detector records across primary and secondary regions.</div></div>
           <div class="kpi green"><div class="v">${metrics.activeDetectors}</div><div class="lbl">active detectors</div><div class="h">Detectors currently producing compromise and exfiltration signals.</div></div>
-          <div class="kpi plum"><div class="v">${metrics.findings}</div><div class="lbl">findings</div><div class="h">Runtime, identity, and exfiltration findings in the sample export.</div></div>
+          <div class="kpi plum"><div class="v">${metrics.findings}</div><div class="lbl">findings</div><div class="h">Runtime, identity, and exfiltration findings in the synthetic sample.</div></div>
           <div class="kpi red"><div class="v">${metrics.highSeverityFindings}</div><div class="lbl">high findings</div><div class="h">High-severity GuardDuty signals needing the fastest containment path.</div></div>
           <div class="kpi amber"><div class="v">${metrics.malwareSignals}</div><div class="lbl">malware signals</div><div class="h">Active runtime-compromise or crypto-mining findings in the current board.</div></div>
           <div class="kpi red"><div class="v">${metrics.staleFindings}</div><div class="lbl">stale active findings</div><div class="h">Findings that have remained open longer than the response SLA.</div></div>
@@ -253,15 +253,15 @@ export function renderOverview() {
         <div class="sh"><h2>Why operators care</h2><div class="note">threat triage · response evidence · recruiter signal</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">containment first</div><div class="src-tit">Route the threat before trust slips</div><p>${metrics.recommendation}</p></div>
-          <div class="src"><div class="src-name">finding evidence</div><div class="src-tit">Turn GuardDuty exports into operator proof</div><p>Every lane stays tied to owner, threat focus, finding severity, and the next concrete response move.</p></div>
-          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Show real AWS threat-ops depth</div><p>This is real GuardDuty triage and response proof, not generic cloud-security copy.</p></div>
+          <div class="src"><div class="src-name">finding evidence</div><div class="src-tit">Keep evidence next to each finding</div><p>Every lane stays tied to owner, threat focus, finding severity, and the next concrete response move.</p></div>
+          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Prototype AWS threat-ops view</div><p>This is a prototype on synthetic data, not a production triage tool.</p></div>
         </div>
       </section>
       <section class="section">
         <div class="sh"><h2>Product depth</h2><div class="note">buyer value · technical proof · GTM story</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">Buyer value</div><div class="src-tit">Cut through alert sprawl</div><p>Platform, SOC, compliance, and cloud-finance leaders get one containment queue for credential abuse, runtime compromise, exfiltration risk, stale findings, and detector coverage gaps.</p></div>
-          <div class="src"><div class="src-name">Technical proof</div><div class="src-tit">Normalize GuardDuty exports into response packets</div><p>The analyzer converts synthetic detector and finding records into detector lanes, finding-risk rows, response posture cards, verification packets, CLI output, and prerendered review routes.</p></div>
+          <div class="src"><div class="src-name">Technical proof</div><div class="src-tit">Synthetic records, sample packets</div><p>The analyzer turns synthetic detector and finding records into finding-risk rows and CLI output. Detector lanes and response packets are hardcoded samples.</p></div>
           <div class="src"><div class="src-name">GTM story</div><div class="src-tit">Make AWS threat detection board-readable</div><p>The surface positions GuardDuty as an operator-grade control plane that complements IAM Access Analyzer, GCP IAM drift, Microsoft Entra governance, and broader cloud-security readiness.</p></div>
         </div>
       </section>
@@ -270,7 +270,7 @@ export function renderOverview() {
         <div class="stack">
           <div class="src"><div class="src-name">Risk signal</div><div class="src-tit">Make threat posture explicit</div><p>Disabled detectors, stale findings, credential abuse, runtime compromise, and exfiltration posture are modeled as named operating risks instead of scattered alert-console noise.</p></div>
           <div class="src"><div class="src-name">Owner context</div><div class="src-tit">Tie each issue to a response lane</div><p>Every finding carries the accountable cloud, SOC, platform, or response owner so leadership can see who owns containment and evidence readiness.</p></div>
-          <div class="src"><div class="src-name">Evidence packet</div><div class="src-tit">Keep proof reusable</div><p>Summary APIs, sample JSON, screenshots, docs, and CLI output make the page useful for audits, diligence, GTM demos, and internal operating reviews.</p></div>
+          <div class="src"><div class="src-name">Evidence packet</div><div class="src-tit">Keep proof reusable</div><p>Sample JSON, screenshots, docs, and CLI output are available for demos.</p></div>
         </div>
       </section>`
   );
@@ -385,7 +385,7 @@ export function renderVerification() {
         <div class="stack">
           ${verification()
             .map(
-              (item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div><p>This surface is built to stay honest about offline exports, synthetic sample data, and real AWS threat-detection posture.</p></div>`
+              (item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div><p>Prototype on synthetic sample data. Not for security decisions.</p></div>`
             )
             .join("")}
         </div>
@@ -398,11 +398,10 @@ export function renderDocs() {
     "AWS GuardDuty Triage Board — Docs",
     "/docs",
     `<section class="section">
-        <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
+        <div class="sh"><h2>Docs</h2><div class="note">routes · cli</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/detector-lane</code>, <code>/finding-risks</code>, <code>/response-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/detector-lane</code>, <code>/api/finding-risks</code>, <code>/api/response-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline GuardDuty analysis</div><p><code>npx aws-guardduty-triage fixtures/guardduty-clean.json --format summary</code> renders the same response posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Run from a local clone</div><p>The CLI is not published to npm. Clone the GitHub repository, then run <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/guardduty-clean.json --format summary</code>. It reads this repo's custom JSON format only.</p></div>
         </div>
       </section>`
   );
